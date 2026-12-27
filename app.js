@@ -12,22 +12,31 @@ const ALL=ITEMS.length+MORE.reduce((s,m)=>s+m[1].length,0),ME=SITE.x||'';
 
 // ---- the X link gate ----
 const parse=u=>{const m=String(u).trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:(i)\/(?:web\/)?|([A-Za-z0-9_]{1,15})\/)status(?:es)?\/(\d{5,25})(?:[/?#]|$)/i);return m&&{user:(m[2]||'').toLowerCase(),id:m[3]}};
-const OUR=parse(SITE.postUrl||'');let open=!SITE.gate||store.get('in2',false),next=null;
+const OUR=parse(SITE.postUrl||'');let open=!SITE.gate||store.get('in3',false),next=null;
 const label=()=>$$('[data-gate]').forEach(b=>b.innerHTML=SCI+(open?'Browse all':'Insert link'));
 const show=d=>{if(!d.open)d.showModal()};
-function gated(fn){if(open)return fn();next=fn;$('#err').textContent='';show($('#gate'));$('#url').focus()}
+function gated(fn){if(open)return fn();next=fn;$('#err').textContent='';show($('#gate'));$(fol?'#url':'#fo').focus()}
 $('#n').textContent=ALL;
-const mine=ME.toLowerCase();let fol=store.get('fol',false);
-const foll=()=>{$('#fo').textContent=(fol?'✓ ':'Follow ')+'@'+ME;$('#fo').classList.toggle('ok',fol)};$('#fo').href='https://x.com/intent/follow?screen_name='+encodeURIComponent(ME);foll();
-$('#fo').addEventListener('click',()=>{fol=true;store.set('fol',true);$('#err').textContent='';foll()});
+// Step 1: the visitor has to go to X with the Follow button and come back. A plain web page cannot see who follows whom.
+const mine=ME.toLowerCase(),AWAY=4000;let fol=store.get('fol3',false),went=store.get('went',0),left=went>0;
+const foll=m=>{const f=$('#fo');f.textContent=fol?'✓ @'+ME:went?'Follow @'+ME+' again':'Follow @'+ME;f.classList.toggle('ok',fol);$('#s2').classList.toggle('off',!fol);$('#url').disabled=!fol;$('#go').disabled=!fol;if(m!=null)$('#err').textContent=m};
+$('#fo').href='https://x.com/intent/follow?screen_name='+encodeURIComponent(ME);
+$('#fo').addEventListener('click',()=>{if(!fol){went=Date.now();left=false;store.set('went',went)}});
+const back=()=>{if(fol||!went||!left||document.hidden)return;left=false;if(Date.now()-went>=AWAY){fol=true;store.set('fol3',true);foll('');if($('#gate').open)$('#url').focus()}else foll('Too quick. Tap Follow on X, then come back.')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)left=true;else back()});addEventListener('pagehide',()=>left=true);addEventListener('blur',()=>left=true);addEventListener('focus',back);addEventListener('pageshow',back);
+foll();back();
 $('#me').href='https://x.com/'+encodeURIComponent(ME);$('#me').textContent='@'+ME+' on X';
 $('#hint').innerHTML=`No link? <a href="${esc(OUR?SITE.postUrl:'https://x.com/'+ME)}" target="_blank" rel="noopener">${OUR?'Open our post':'Open @'+esc(ME)}</a>, tap share on ${OUR?'it':'any post'} and copy the link.`;
 $('#gate form').addEventListener('submit',e=>{e.preventDefault();const p=parse($('#url').value),err=m=>$('#err').textContent=m;
- if(!fol)return err('Step 1 first: tap Follow.');
+ if(!fol)return err(`Follow @${ME} first.`);
  if(!$('#url').value.trim())return err('Paste the link first.');
  if(!p)return err('That is not a link to an X post. It has /status/ in it.');
  if(p.user!==mine&&!(OUR&&p.id===OUR.id))return err(`That is not a post by @${ME}.`);
- open=true;store.set('in2',true);label();$('#gate').close();toast(`All ${ALL} are open`);const f=next;next=null;(f||jump)()});
+ open=true;store.set('in3',true);label();$('#gate').close();toast(`All ${ALL} are open`);const f=next;next=null;(f||jump)()});
+// nobody gets past the first screen without both steps
+if(!open)history.scrollRestoration='manual';
+addEventListener('scroll',()=>{if(open||$('#gate').open)return;const s=$('#stage');if(scrollY>Math.max(120,s.offsetTop+s.offsetHeight-innerHeight*.35))gated(()=>{})},{passive:true});
+$('#gate').addEventListener('close',()=>{if(!open)scrollTo({top:0,behavior:'instant'})});
 const jump=()=>$('#find').scrollIntoView();
 $$('[data-gate]').forEach(b=>b.addEventListener('click',()=>gated(jump)));label();
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()}));

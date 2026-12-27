@@ -60,3 +60,4 @@ dialog{border:0;padding:0;background:#fff;color:var(--dk);border-radius:28px;wid
 @media(max-width:700px){.kg,.mg,#words dl,#know,#risk{grid-template-columns:minmax(0,1fr)}#risk{padding:28px 20px}#know>div{padding:28px 22px}.bar{grid-template-columns:80px 1fr auto;gap:4px 12px}.bar em{grid-column:1/-1}}
 .su{font-weight:600;font-size:20px;margin-top:14px}.say .btn{margin-top:20px}.mg [hidden],#more[hidden]{display:none}.rr{display:grid;align-content:center}
 @media(min-width:761px){.say{padding-top:66px}}
+.st.off,#url:disabled{opacity:.45}#url:disabled{background:#eef3ef}

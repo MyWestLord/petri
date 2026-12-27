@@ -8,21 +8,26 @@ const logo=k=>{if(k[0]=='='){const z=k.length>4?8.5:k.length>3?10:12;return `<sv
 const IDS=['charts','practise','crypto','build','news','safe'];
 const ITEMS=SECT.flatMap((s,g)=>s[2].map(c=>({name:c[0],logo:c[1],a:c[2],b:c[3],get:c[4],free:c[5],screen:c[6],lc:c[7],group:s[0],g,...GUIDES[c[0]]})));
 ITEMS.forEach((x,i)=>x.i=i);
-const usd=n=>'$'+(Number.isInteger(n)?n.toLocaleString('en-US'):n.toFixed(2));
+const ALL=ITEMS.length+MORE.reduce((s,m)=>s+m[1].length,0),ME=SITE.x||'';
 
 // ---- the X link gate ----
 const parse=u=>{const m=String(u).trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:(i)\/(?:web\/)?|([A-Za-z0-9_]{1,15})\/)status(?:es)?\/(\d{5,25})(?:[/?#]|$)/i);return m&&{user:(m[2]||'').toLowerCase(),id:m[3]}};
-const OUR=parse(SITE.postUrl||'');let open=!SITE.gate||store.get('open',false),next=null;
+const OUR=parse(SITE.postUrl||'');let open=!SITE.gate||store.get('in2',false),next=null;
 const label=()=>$$('[data-gate]').forEach(b=>b.innerHTML=SCI+(open?'Browse all':'Insert link'));
 const show=d=>{if(!d.open)d.showModal()};
 function gated(fn){if(open)return fn();next=fn;$('#err').textContent='';show($('#gate'));$('#url').focus()}
-$('#n').textContent=ITEMS.length;
-$('#hint').innerHTML=OUR?`No link? <a href="${esc(SITE.postUrl)}" target="_blank" rel="noopener">Open our post</a>${OUR.user?` and copy its link. Any post by @${esc(OUR.user)} works.`:' and copy its link.'}`:'No link? Any post on X works.';
+$('#n').textContent=ALL;
+const mine=ME.toLowerCase();let fol=store.get('fol',false);
+const foll=()=>{$('#fo').textContent=(fol?'✓ ':'Follow ')+'@'+ME;$('#fo').classList.toggle('ok',fol)};$('#fo').href='https://x.com/intent/follow?screen_name='+encodeURIComponent(ME);foll();
+$('#fo').addEventListener('click',()=>{fol=true;store.set('fol',true);$('#err').textContent='';foll()});
+$('#me').href='https://x.com/'+encodeURIComponent(ME);$('#me').textContent='@'+ME+' on X';
+$('#hint').innerHTML=`No link? <a href="${esc(OUR?SITE.postUrl:'https://x.com/'+ME)}" target="_blank" rel="noopener">${OUR?'Open our post':'Open @'+esc(ME)}</a>, tap share on ${OUR?'it':'any post'} and copy the link.`;
 $('#gate form').addEventListener('submit',e=>{e.preventDefault();const p=parse($('#url').value),err=m=>$('#err').textContent=m;
- if(!$('#url').value.trim())return err('Paste a link first.');
+ if(!fol)return err('Step 1 first: tap Follow.');
+ if(!$('#url').value.trim())return err('Paste the link first.');
  if(!p)return err('That is not a link to an X post. It has /status/ in it.');
- if(OUR&&p.id!==OUR.id&&!(OUR.user&&p.user===OUR.user))return err('That post is by someone else. Use ours.');
- open=true;store.set('open',true);label();$('#gate').close();toast(`All ${ITEMS.length} are open`);const f=next;next=null;(f||jump)()});
+ if(p.user!==mine&&!(OUR&&p.id===OUR.id))return err(`That is not a post by @${ME}.`);
+ open=true;store.set('in2',true);label();$('#gate').close();toast(`All ${ALL} are open`);const f=next;next=null;(f||jump)()});
 const jump=()=>$('#find').scrollIntoView();
 $$('[data-gate]').forEach(b=>b.addEventListener('click',()=>gated(jump)));label();
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()}));
@@ -35,31 +40,30 @@ $('#panels').innerHTML=PANELS.map(([k,c,a,b,d],i)=>{const it=ITEMS.find(x=>x.log
 
 // ---- cards ----
 $('#chips').innerHTML=SECT.map((s,i)=>`<a href="#${IDS[i]}">${s[0]}</a>`).join('');
-$('#list').innerHTML=SECT.map((s,g)=>`<section class="sc" id="${IDS[g]}"><h3 class="d">${s[0]}<small>${s[1]}</small></h3><div class="g">${ITEMS.filter(x=>x.g===g).map(x=>`<article class="c" data-c="${x.i}"><button class="open" data-i="${x.i}" aria-label="${esc(x.name+'. '+x.get)}"><span class="k" style="--a:${x.a};--b:${x.b};--r:${x.i%2?-2:2}deg" aria-hidden="true"><span class="nm d">${x.name}</span><span class="fd"></span><span class="sn" style="color:${x.lc||x.a};--n:${NB[x.logo]||'#fff'}">${logo(x.logo).replace(/ style="[^"]*"/,'')}</span><div class="ph">${x.screen()}</div></span><strong>${x.get}</strong><em>${x.free}</em></button>${x.p?`<button class="pay" data-p="${x.i}"></button>`:''}</article>`).join('')}</div></section>`).join('');
+$('#list').innerHTML=SECT.map((s,g)=>`<section class="sc" id="${IDS[g]}"><h3 class="d">${s[0]}<small>${s[1]}</small></h3><div class="g">${ITEMS.filter(x=>x.g===g).map(x=>`<article class="c" data-c="${x.i}"><button class="open" data-i="${x.i}" aria-label="${esc(x.name+'. '+x.get)}"><span class="k" style="--a:${x.a};--b:${x.b};--r:${x.i%2?-2:2}deg" aria-hidden="true"><span class="nm d"><small>Instead of</small>${x.name}</span><span class="fd"></span><span class="sn" style="color:${x.lc||x.a};--n:${NB[x.logo]||'#fff'}">${logo(x.logo).replace(/ style="[^"]*"/,'')}</span><div class="ph">${x.screen()}</div></span><strong>${x.get}</strong><em>${x.free}</em></button></article>`).join('')}</div></section>`).join('');
 const fit=()=>{const w=$('.c:not([hidden])')?.clientWidth;if(w)$('#list').style.setProperty('--s',(w/201).toFixed(4))};new ResizeObserver(fit).observe($('#list'));fit();
-document.addEventListener('click',e=>{const o=e.target.closest('[data-i]'),p=e.target.closest('[data-p]');if(o)gated(()=>sheet(ITEMS[o.dataset.i]));else if(p)toggle(ITEMS[p.dataset.p])});
-function sheet(x){const s=$('#sheet');s.querySelector('.in').innerHTML=`<div class="hd" style="--a:${x.a};--b:${x.b}"><button class="x" data-x aria-label="Close">✕</button><div class="ic">${logo(x.logo)}</div><h2 class="d">${x.name}</h2><p>${x.get}</p></div><div class="bd"><ol>${x.s.map(t=>`<li>${esc(t)}</li>`).join('')}<li>${x.p?`Happy with it? Save your files, then cancel ${x.name}`:"Happy with it? Then keep your money"}</li></ol><div class="note"><b>The catch.</b> ${esc(x.c)}</div><a class="btn dark wide" href="${x.u}" target="_blank" rel="noopener">Open ${esc(x.o)}</a>${x.p?`<button class="pay" data-p="${x.i}"></button>`:''}</div>`;paint();show(s);s.scrollTop=0}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-i]'),l=e.target.closest('[data-l]');if(o)gated(()=>sheet(ITEMS[o.dataset.i]));else if(l&&!open){e.preventDefault();gated(()=>window.open(l.href,'_blank','noopener'))}});
+function sheet(x){const s=$('#sheet');s.querySelector('.in').innerHTML=`<div class="hd" style="--a:${x.a};--b:${x.b}"><button class="x" data-x aria-label="Close">✕</button><div class="ic">${logo(x.logo)}</div><h2 class="d">${x.name}</h2><p>${x.get}. ${esc(x.free)}</p></div><div class="bd"><ol>${x.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="note"><b>The catch.</b> ${esc(x.c)}</div><a class="btn dark wide" href="${x.u}" target="_blank" rel="noopener">Open ${esc(x.o)}</a></div>`;show(s);s.scrollTop=0}
 
-// ---- calculator ----
-let mine=store.get('mine',{}),all=false;const PAID=ITEMS.filter(x=>x.p);
-const priceOf=x=>mine[x.name]??x.p,on=x=>x.name in mine;
-function toggle(x){on(x)?delete mine[x.name]:mine[x.name]=x.p;store.set('mine',mine);rows();paint()}
-function total(){return PAID.filter(on).reduce((s,x)=>s+(+priceOf(x)||0),0)*12}
-function rows(){$('#rows').innerHTML=PAID.filter(on).map(x=>`<label><span>${x.name}</span>$<input type="number" min="0" step="0.01" inputmode="decimal" id="p${x.i}" value="${priceOf(x)}" aria-label="Monthly price of ${esc(x.name)}"></label>`).join('')}
-function paint(){const n=PAID.filter(on).length,t=Math.round(total());$('#sum').textContent=usd(t);$('#sumtxt').textContent=n?`a year for ${n} ${n>1?'apps':'app'}. Change any price to what you pay.`:'a year. Tap an app to start.';$('#plan').disabled=!n;
- $('#picks').innerHTML=PAID.filter((x,i)=>all||i<14||on(x)).map(x=>`<button data-p="${x.i}" aria-pressed="${on(x)}">${x.name}<small>${usd(+priceOf(x)||0)}</small></button>`).join('');$('#more').textContent=all?'Show fewer':`Show all ${PAID.length}`;
- $$('.pay').forEach(b=>{const x=ITEMS[b.dataset.p];b.setAttribute('aria-pressed',on(x));b.textContent=on(x)?`✓ I pay ${usd(+priceOf(x)||0)}`:`+ I pay ${usd(x.p)}`});
- $('#pill').hidden=!n;$('#pill').innerHTML=`<b>${usd(t)}</b>a year, ${n} to skip`}
-$('#rows').addEventListener('input',e=>{const x=ITEMS[e.target.id.slice(1)];mine[x.name]=Math.max(0,+e.target.value||0);store.set('mine',mine);paint()});
-$('#more').addEventListener('click',()=>{all=!all;paint()});rows();paint();
-const plan=()=>{const l=PAID.filter(on).sort((a,b)=>priceOf(b)-priceOf(a));if(!l.length)return;const s=$('#sheet');s.querySelector('.in').innerHTML=`<div class="hd" style="--a:#1c6b57;--b:#0E2B25"><button class="x" data-x aria-label="Close">✕</button><h2 class="d">${usd(Math.round(total()))} a year</h2><p>Start at the top, it costs you the most.</p></div><div class="bd">${l.map(x=>`<div class="pl"><button data-i="${x.i}">${x.name}</button><a href="${x.u}" target="_blank" rel="noopener">${esc(x.o)}</a></div>`).join('')}<button class="btn dark wide" id="cp" style="margin-top:20px">Copy my list</button></div>`;$('#cp').onclick=()=>copy(l.map(x=>`${x.name} (${usd(+priceOf(x))} a month) → ${x.o}: ${x.u}`).join('\n'),'List copied');show(s);s.scrollTop=0};
-$('#plan').addEventListener('click',()=>gated(plan));$('#pill').addEventListener('click',()=>gated(plan));
+// ---- kits, links, notes ----
+$('.kg').innerHTML=KITS.map(([t,bg,c,l])=>`<article style="background:${bg};color:${c}"><h3 class="d">${t}</h3>${l.map(n=>{const x=ITEMS.find(x=>x.name===n);return `<button data-i="${x.i}"><b>${esc(x.o)}</b><span>${x.get}</span></button>`}).join('')}</article>`).join('');
+$('.mg').innerHTML=MORE.map(([t,l])=>`<div><h3 class="d">${t}</h3>${l.map(([n,d,u])=>`<a data-l href="${u}" target="_blank" rel="noopener"><b>${n}</b><span>${d}</span></a>`).join('')}</div>`).join('');
+const li=l=>l.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');$('#rules').innerHTML=li(RULES);$('#flags').innerHTML=li(FLAGS);
+$('#words dl').innerHTML=WORDS.map(([a,b])=>`<div><dt class="d">${a}</dt><dd>${b}</dd></div>`).join('');
+
+// ---- risk ----
+const nf=(n,d=2)=>n.toLocaleString('en-US',{maximumFractionDigits:d});
+function risk(){const [A,r,b,x]=[1,2,3,4].map(i=>parseFloat($('#r'+i).value)),k=+$('#r5').value,ok=A>0&&r>0&&r<=100;$('#rn').textContent=k+(k>1?' trades':' trade');
+ if(!ok||!(b>0)||!(x>=0)||b===x){$('#ro').textContent='–';$('#rt').textContent=b===x&&b>0?'The exit has to differ from the buy price.':'Fill in all four numbers. Risk goes up to 100%.'}
+ else{const m=A*r/100,q=m/Math.abs(b-x),cost=q*b,big=cost>A;$('#ro').textContent=nf(big?A/b:q,4);$('#rt').textContent=big?`units. The full size for your risk is ${nf(q,4)}, but that costs ${nf(cost)}, more than you have.`:`units. They cost ${nf(cost)}, and you lose about ${nf(m)} if you are wrong.`}
+ $('#rb').innerHTML=ok?[r,...(r===10?[1]:[10])].map(p=>{const l=A*(1-p/100)**k,y=l>0?(A/l-1)*100:Infinity;return `<div class="bar"><span>Risk ${nf(p)}%</span><i style="--w:${(l/A*100).toFixed(1)}%"></i><b>${nf(l,0)} left</b><em>${y===Infinity?'Nothing to win back with':'Needs +'+nf(y,y<100?1:0)+'% to recover'}</em></div>`}).join(''):''}
+['r1','r2','r3','r4','r5'].forEach(i=>$('#'+i).addEventListener('input',risk));risk();
 
 // ---- search and groups ----
-$('#q').addEventListener('input',e=>{const w=e.target.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;$$('.c').forEach(c=>{const x=ITEMS[c.dataset.c],t=[x.name,x.get,x.free,x.o,x.group,...x.s].join(' ').toLowerCase();c.hidden=!w.every(k=>t.includes(k));n+=!c.hidden});$$('.sc').forEach(s=>s.hidden=!s.querySelector('.c:not([hidden])'));$('#none').hidden=n>0;$('#none').textContent=`Nothing for “${e.target.value}” yet.`;fit()});
+$('#q').addEventListener('input',e=>{const w=e.target.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;$$('.c').forEach(c=>{const x=ITEMS[c.dataset.c],t=[x.name,x.get,x.free,x.o,x.group,...x.s].join(' ').toLowerCase();c.hidden=!w.every(k=>t.includes(k));n+=!c.hidden});$$('.sc').forEach(s=>s.hidden=!s.querySelector('.c:not([hidden])'));let m=0;$$('#mg a').forEach(a=>{const t=a.textContent.toLowerCase()+' '+a.parentNode.firstChild.textContent.toLowerCase();a.hidden=!w.every(k=>t.includes(k));m+=!a.hidden});$$('#mg>div').forEach(d=>d.hidden=!d.querySelector('a:not([hidden])'));$('#more').hidden=!m;n+=m;$('#none').hidden=n>0;$('#none').textContent=`Nothing for “${e.target.value}” yet.`;fit()});
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#chips a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-20% 0px -70%'});$$('.sc').forEach(s=>spy.observe(s));
 $('#copy').addEventListener('click',()=>copy($('#prompt').textContent,'Prompt copied'));
-$('#share').addEventListener('click',()=>{const t=total(),u=/^https?:/.test(location.protocol)&&!/claude/.test(location.host)?location.origin:'';const a=document.createElement('a');a.href='https://x.com/intent/post?text='+encodeURIComponent((t?`I pay ${usd(Math.round(t))} a year for trading tools that have a free version.`:'42 trading tools and a free way to replace each one.')+(u?'\n'+u:''));a.target='_blank';a.rel='noopener';a.click()});
+$('#share').addEventListener('click',()=>{const u=/^https?:/.test(location.protocol)&&!/claude/.test(location.host)?location.origin:'';const a=document.createElement('a');a.href='https://x.com/intent/post?text='+encodeURIComponent(`${ALL} free trading tools on one site, $0`+(u?'\n'+u:''))+(ME?'&via='+encodeURIComponent(ME):'');a.target='_blank';a.rel='noopener';a.click()});
 
 // ---- things you can throw ----
 {const {Engine,Bodies,Body,Composite,Constraint,Vertices,Sleeping}=Matter,world=$('#world'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;

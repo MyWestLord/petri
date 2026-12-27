@@ -1,7 +1,6 @@
-// The free way for each card. p = rough monthly price in US dollars, 0 = no monthly price shown.
+// The free way for each card.
 window.GUIDES={
  "TradingView": {
-  "p": 59.95,
   "u": "https://www.tradingview.com",
   "o": "TradingView",
   "s": [
@@ -12,7 +11,6 @@ window.GUIDES={
   "c": "Ads, and one chart per tab."
  },
  "Bloomberg Terminal": {
-  "p": 2665.0,
   "u": "https://openbb.co",
   "o": "OpenBB",
   "s": [
@@ -23,7 +21,6 @@ window.GUIDES={
   "c": "Needs some Python, and there is no Bloomberg chat or live institutional data."
  },
  "Finviz Elite": {
-  "p": 39.5,
   "u": "https://finviz.com",
   "o": "Finviz",
   "s": [
@@ -34,7 +31,6 @@ window.GUIDES={
   "c": "Prices are delayed and there are ads."
  },
  "Koyfin": {
-  "p": 39.0,
   "u": "https://stockanalysis.com",
   "o": "Stock Analysis",
   "s": [
@@ -45,7 +41,6 @@ window.GUIDES={
   "c": "The longest history is paid."
  },
  "Seeking Alpha": {
-  "p": 25.0,
   "u": "https://www.sec.gov/edgar/search/",
   "o": "SEC EDGAR",
   "s": [
@@ -56,7 +51,6 @@ window.GUIDES={
   "c": "US filings only, and it is dry reading."
  },
  "Morningstar Investor": {
-  "p": 34.95,
   "u": "https://www.justetf.com",
   "o": "justETF",
   "s": [
@@ -67,7 +61,6 @@ window.GUIDES={
   "c": "Made for Europe. In the US, read the fund's own page."
  },
  "Benzinga Pro": {
-  "p": 37.0,
   "u": "https://finance.yahoo.com",
   "o": "Yahoo Finance",
   "s": [
@@ -78,7 +71,6 @@ window.GUIDES={
   "c": "Slower than a paid news feed."
  },
  "YCharts": {
-  "p": 300.0,
   "u": "https://fred.stlouisfed.org",
   "o": "FRED",
   "s": [
@@ -89,7 +81,6 @@ window.GUIDES={
   "c": "Economy data only, no company numbers."
  },
  "Trade Ideas": {
-  "p": 127.0,
   "u": "https://www.barchart.com",
   "o": "Barchart",
   "s": [
@@ -100,7 +91,6 @@ window.GUIDES={
   "c": "Data is delayed, so it is for study, not for speed."
  },
  "TC2000": {
-  "p": 25.0,
   "u": "https://stockcharts.com",
   "o": "StockCharts",
   "s": [
@@ -111,7 +101,6 @@ window.GUIDES={
   "c": "Free charts are daily and cannot be saved in an account."
  },
  "Sharesight": {
-  "p": 24.0,
   "u": "https://www.portfolio-performance.info",
   "o": "Portfolio Performance",
   "s": [
@@ -122,7 +111,6 @@ window.GUIDES={
   "c": "Computer first. You update it yourself."
  },
  "Stock Rover": {
-  "p": 28.0,
   "u": "https://workspace.google.com/products/sheets/",
   "o": "Google Sheets",
   "s": [
@@ -133,7 +121,6 @@ window.GUIDES={
   "c": "Fewer ready-made numbers, and quotes may be late."
  },
  "Prop firm challenge": {
-  "p": 0.0,
   "u": "https://www.tradingview.com",
   "o": "TradingView",
   "s": [
@@ -144,7 +131,6 @@ window.GUIDES={
   "c": "Play money does not teach you how fear feels."
  },
  "Tradervue": {
-  "p": 29.95,
   "u": "https://github.com/Eleven-Trading/TradeNote",
   "o": "TradeNote",
   "s": [
@@ -155,7 +141,6 @@ window.GUIDES={
   "c": "You host it yourself. Tradervue has a small free plan too."
  },
  "TraderSync": {
-  "p": 29.95,
   "u": "https://stonkjournal.com",
   "o": "StonkJournal",
   "s": [
@@ -166,7 +151,6 @@ window.GUIDES={
   "c": "Manual typing. A high win rate alone means little."
  },
  "Forex Tester": {
-  "p": 0.0,
   "u": "https://www.metatrader5.com",
   "o": "MetaTrader 5",
   "s": [
@@ -177,7 +161,6 @@ window.GUIDES={
   "c": "Built for strategies in code, less for clicking by hand."
  },
  "Udemy courses": {
-  "p": 20.0,
   "u": "https://www.babypips.com/learn/forex",
   "o": "Babypips",
   "s": [
@@ -188,7 +171,6 @@ window.GUIDES={
   "c": "It is about currencies, but the risk lessons fit any market."
  },
  "Finance degree": {
-  "p": 0.0,
   "u": "https://ocw.mit.edu",
   "o": "MIT OpenCourseWare",
   "s": [
@@ -199,7 +181,6 @@ window.GUIDES={
   "c": "No teacher and no diploma."
  },
  "CoinGecko Premium": {
-  "p": 0.0,
   "u": "https://www.coingecko.com",
   "o": "CoinGecko",
   "s": [
@@ -210,7 +191,6 @@ window.GUIDES={
   "c": "Being listed does not make a coin safe."
  },
  "Glassnode": {
-  "p": 49.0,
   "u": "https://dune.com",
   "o": "Dune",
   "s": [
@@ -221,7 +201,6 @@ window.GUIDES={
   "c": "Anyone can publish there, so check how a number is made."
  },
  "Nansen": {
-  "p": 49.0,
   "u": "https://etherscan.io",
   "o": "Etherscan",
   "s": [
@@ -232,7 +211,6 @@ window.GUIDES={
   "c": "No name labels for most wallets."
  },
  "Messari": {
-  "p": 30.0,
   "u": "https://defillama.com",
   "o": "DefiLlama",
   "s": [
@@ -243,7 +221,6 @@ window.GUIDES={
   "c": "Numbers come from the protocols themselves."
  },
  "3Commas": {
-  "p": 37.0,
   "u": "https://www.freqtrade.io",
   "o": "Freqtrade",
   "s": [
@@ -254,7 +231,6 @@ window.GUIDES={
   "c": "You need basic Python. Never give a bot the right to withdraw."
  },
  "Koinly": {
-  "p": 4.0,
   "u": "https://rotki.com",
   "o": "rotki",
   "s": [
@@ -265,7 +241,6 @@ window.GUIDES={
   "c": "Tax rules differ by country. Ask an accountant about big sums."
  },
  "MultiCharts": {
-  "p": 97.0,
   "u": "https://kernc.github.io/backtesting.py/",
   "o": "backtesting.py",
   "s": [
@@ -276,7 +251,6 @@ window.GUIDES={
   "c": "Python needed. A good past says little about the future."
  },
  "AmiBroker": {
-  "p": 0.0,
   "u": "https://vectorbt.dev",
   "o": "vectorbt",
   "s": [
@@ -287,7 +261,6 @@ window.GUIDES={
   "c": "The best of a thousand settings is often just luck."
  },
  "MATLAB": {
-  "p": 0.0,
   "u": "https://octave.org",
   "o": "GNU Octave",
   "s": [
@@ -298,7 +271,6 @@ window.GUIDES={
   "c": "Finance toolboxes do not carry over."
  },
  "Microsoft Excel": {
-  "p": 9.99,
   "u": "https://www.libreoffice.org",
   "o": "LibreOffice",
   "s": [
@@ -309,7 +281,6 @@ window.GUIDES={
   "c": "Some big macros break."
  },
  "Market data feed": {
-  "p": 29.0,
   "u": "https://github.com/ranaroussi/yfinance",
   "o": "yfinance",
   "s": [
@@ -320,7 +291,6 @@ window.GUIDES={
   "c": "For personal study. It is unofficial and can break."
  },
  "Composer": {
-  "p": 32.0,
   "u": "https://www.lean.io",
   "o": "LEAN",
   "s": [
@@ -331,7 +301,6 @@ window.GUIDES={
   "c": "You write the rule in code."
  },
  "Wall Street Journal": {
-  "p": 0.0,
   "u": "https://www.pressreader.com",
   "o": "PressReader",
   "s": [
@@ -342,7 +311,6 @@ window.GUIDES={
   "c": "The list depends on your library, and the Journal itself may be missing."
  },
  "Financial Times": {
-  "p": 0.0,
   "u": "https://www.federalreserve.gov",
   "o": "Federal Reserve",
   "s": [
@@ -353,7 +321,6 @@ window.GUIDES={
   "c": "Only the source. No one explains it for you."
  },
  "Earnings Whispers": {
-  "p": 0.0,
   "u": "https://www.nasdaq.com/market-activity/earnings",
   "o": "Nasdaq calendar",
   "s": [
@@ -364,7 +331,6 @@ window.GUIDES={
   "c": "Dates move, so check the company's own site."
  },
  "Econoday": {
-  "p": 0.0,
   "u": "https://www.forexfactory.com/calendar",
   "o": "Forex Factory",
   "s": [
@@ -375,7 +341,6 @@ window.GUIDES={
   "c": "There are ads and a loud forum."
  },
  "Quiver Quantitative": {
-  "p": 15.0,
   "u": "https://www.capitoltrades.com",
   "o": "Capitol Trades",
   "s": [
@@ -386,7 +351,6 @@ window.GUIDES={
   "c": "Filings may come weeks late, and prices are ranges."
  },
  "WhaleWisdom": {
-  "p": 0.0,
   "u": "https://www.dataroma.com",
   "o": "Dataroma",
   "s": [
@@ -397,7 +361,6 @@ window.GUIDES={
   "c": "Reports are up to 45 days old and hide short bets."
  },
  "LastPass": {
-  "p": 3.0,
   "u": "https://keepassxc.org",
   "o": "KeePassXC",
   "s": [
@@ -408,7 +371,6 @@ window.GUIDES={
   "c": "You carry the file between devices yourself."
  },
  "ExpressVPN": {
-  "p": 12.99,
   "u": "https://protonvpn.com",
   "o": "Proton VPN",
   "s": [
@@ -419,7 +381,6 @@ window.GUIDES={
   "c": "The free plan picks the country, and some brokers block VPNs."
  },
  "TurboTax": {
-  "p": 0.0,
   "u": "https://www.freetaxusa.com",
   "o": "FreeTaxUSA",
   "s": [
@@ -430,7 +391,6 @@ window.GUIDES={
   "c": "US only. A state return costs about 16 dollars."
  },
  "YNAB": {
-  "p": 14.99,
   "u": "https://actualbudget.org",
   "o": "Actual Budget",
   "s": [
@@ -441,7 +401,6 @@ window.GUIDES={
   "c": "Bank sync needs some setup."
  },
  "Notion Plus": {
-  "p": 12.0,
   "u": "https://obsidian.md",
   "o": "Obsidian",
   "s": [
@@ -452,7 +411,6 @@ window.GUIDES={
   "c": "A rule works only if you follow it."
  },
  "Paid signal group": {
-  "p": 50.0,
   "u": "https://brokercheck.finra.org",
   "o": "BrokerCheck",
   "s": [

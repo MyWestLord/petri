@@ -1,0 +1,50 @@
+const SECT=[
+['Charts and research','The tabs every trader keeps open.',[
+ ['TradingView','tradingview','#343A4A','#12151E','Candle charts, no card','Free Basic plan',()=>S.cand(),'#131622'],
+ ['Bloomberg Terminal','=B','#FF8A1F','#8F3D00','A market terminal at home','Free with OpenBB',()=>S.term(),'#D95F00'],
+ ['Finviz Elite','=F','#2C6E8F','#0E3346','See the whole market','Free Finviz map',()=>S.heat(),'#1C5B7B'],
+ ['Koyfin','=K','#3D6BFF','#1530A0','Company numbers, one page','Free at Stock Analysis',()=>S.nums(),'#2F5BEA'],
+ ['Seeking Alpha','=α','#FF7A2B','#AE3A00','Read the report yourself','Free at SEC EDGAR',()=>S.filing(),'#E85D0C'],
+ ['Morningstar Investor','morningstar','#F5352A','#8E0A05','Look inside a fund','Free at justETF',()=>S.fund()],
+ ['Benzinga Pro','=BZ','#2A8FE0','#0D4175','Market news all day','Free at Yahoo Finance',()=>S.newsl(),'#1877C2'],
+ ['YCharts','=Y','#0FA39A','#04524E','Rates, jobs and inflation','Free at FRED',()=>S.macro(),'#0B8A82'],
+ ['Trade Ideas','=TI','#7F56E8','#36178F','Spot unusual volume','Free at Barchart',()=>S.vol(),'#6A3FD8'],
+ ['TC2000','=TC','#D43F6B','#7A1235','Clean charts for US stocks','Free at StockCharts',()=>S.line(),'#C22B58'],
+ ['Sharesight','=S','#F2A900','#935B00','Every holding, one place','Portfolio Performance',()=>S.folio(),'#C98600'],
+ ['Stock Rover','=SR','#2F8F5B','#0E4628','Compare ten companies','Free with Google Sheets',()=>S.sheet(),'#1F7A48']]],
+['Practise first','Lose play money, not your own.',[
+ ['Prop firm challenge','=PF','#4A5160','#191C23','Practise with play money','Free on TradingView',()=>S.paper(),'#2A2F3A'],
+ ['Tradervue','=T','#1E9E6A','#075034','Write down every trade','Free with TradeNote',()=>S.journal(),'#0F8755'],
+ ['TraderSync','=TS','#3B7CFF','#12368F','Know your win rate','Free with StonkJournal',()=>S.win(),'#2765E8'],
+ ['Forex Tester','=FT','#E8622E','#8A2C08','Replay old markets','Free in MetaTrader 5',()=>S.replay(),'#CF4B18'],
+ ['Udemy courses','udemy','#A84BF5','#51108F','Learn it from zero','Free at Babypips',()=>S.course(),'#A435F0'],
+ ['Finance degree','=MBA','#A3283F','#52091A','University lectures','Free at MIT OCW',()=>S.lecture(),'#8E1B31']]],
+['Crypto','Look it up on the chain.',[
+ ['CoinGecko Premium','coingecko','#7DB82E','#365A06','Every coin in one list','Free plan',()=>S.coins()],
+ ['Glassnode','=G','#38465E','#121A2A','Numbers from the chain','Free with Dune',()=>S.onchain(),'#22304A'],
+ ['Nansen','=N','#0FB5A0','#045B50','Look inside any wallet','Free with Etherscan',()=>S.wallet(),'#0A9886'],
+ ['Messari','=M','#2F6BFF','#0C2F9A','See where the money sits','Free with DefiLlama',()=>S.tvl(),'#2257DD'],
+ ['3Commas','3commas','#08B796','#02604E','Run your own bot','Free with Freqtrade',()=>S.bot()],
+ ['Koinly','=Ko','#5B4BE8','#241A86','Add up crypto taxes','Free with rotki',()=>S.tax(),'#4637D0']]],
+['Build and test','Try the idea on old prices first.',[
+ ['MultiCharts','=MC','#2E7FB8','#0E3A5C','Backtest an idea','Free with backtesting.py',()=>S.back(),'#1F6CA3'],
+ ['AmiBroker','=AB','#E0572F','#7E2207','Test a thousand settings','Free with vectorbt',()=>S.opt(),'#C7441D'],
+ ['MATLAB','matlab','#F08A3C','#8F3A08','Do the heavy maths','Free with GNU Octave',()=>S.maths()],
+ ['Microsoft Excel','excel','#2AA865','#0B5730','Keep numbers in a sheet','Free with LibreOffice',()=>S.sheet(1)],
+ ['Market data feed','=API','#454C59','#15181E','Old prices for your code','Free with yfinance',()=>S.feed(),'#2A2F3A'],
+ ['Composer','=C','#8A5BEE','#3D1C96','Let a rule do the work','Free with LEAN',()=>S.rule(),'#7040DD']]],
+['News and calendars','Know what lands, and when.',[
+ ['Wall Street Journal','=WSJ','#4B4640','#1B1815','Papers on a library card','Free with PressReader',()=>S.paperr(),'#2A2622'],
+ ['Financial Times','=FT','#E9A98C','#8E4A2E','Hear the central bank live','Free at the Fed',()=>S.fed(),'#A0522D'],
+ ['Earnings Whispers','=EW','#2C9A8E','#0B4A43','Who reports this week','Free at Nasdaq',()=>S.earn(),'#1B8378'],
+ ['Econoday','=E','#4078E0','#153579','When big numbers land','Free at Forex Factory',()=>S.econ(),'#2F64C8'],
+ ['Quiver Quantitative','=Q','#6D4BD8','#2C1677','What politicians trade','Free at Capitol Trades',()=>S.pol(),'#5836C4'],
+ ['WhaleWisdom','=WW','#1C7BB0','#083B58','What big funds hold','Free at Dataroma',()=>S.funds(),'#14679A']]],
+['Keep your money safe','The part people skip.',[
+ ['LastPass','lastpass','#DE3B34','#80100B','A new password per broker','Free with KeePassXC',()=>S.pass(),'#D32D27'],
+ ['ExpressVPN','expressvpn','#DA3940','#7E1218','Log in on hotel Wi-Fi','Free with Proton VPN',()=>S.shield(),'#DA3940'],
+ ['TurboTax','intuit','#2F7BFF','#0D3C9C','US taxes with stock sales','Free at FreeTaxUSA',()=>S.taxus(),'#236CFF'],
+ ['YNAB','ynab','#5667E0','#222E92','Know what you can risk','Free with Actual Budget',()=>S.budget()],
+ ['Notion Plus','notion','#5C5850','#24221E','Write your own rules','Free with Obsidian',()=>S.rules()],
+ ['Paid signal group','telegram','#2FA9E4','#0C5E8C','Check who is selling','Free at BrokerCheck',()=>S.check(),'#26A5E4']]]];
+const PANELS=[['tradingview','#FFFFFF','#1B2030','#5B79FF','#07090F'],['coingecko','#FFFFFF','#F1FBDD','#FFFFFF','#B9DF7E'],['morningstar','#FFFFFF','#E9140A','#FF9A8A','#7C0400'],['matlab','#FFFFFF','#F3F7FF','#FFFFFF','#BDD0F2'],['3commas','#FFFFFF','#049D80','#8FF5DC','#014C3E'],['ynab','#FFFFFF','#FFF3D2','#FFFFFF','#F0CF85'],['udemy','#FFFFFF','#8E22DB','#E1A8FF','#3E0670'],['excel','#FFFFFF','#EEF7EF','#FFFFFF','#BFE0C8']];

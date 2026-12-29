@@ -1,7 +1,7 @@
 const by=Object.fromEntries(P.map(p=>[p.id,p])),max=p=>p.tiers?p.tiers.at(-1)[0]:0,usd=n=>'$'+Math.round(n).toLocaleString('en-US'),still_=matchMedia('(prefers-reduced-motion:reduce)').matches;
 window.VARS={k:P.length};let cur='google',ans=store.get('ans',{}),mine=store.get('mine',[]),filt='all',auto=true,pick=null;
 // numbers that run
-const run=(o,to,f,ms=650)=>{const a=o.v||0,s=performance.now();cancelAnimationFrame(o.r);if(still_){o.v=to;return f(to)}const g=n=>{const k=Math.min(1,(n-s)/ms),e=1-(1-k)**4;o.v=a+(to-a)*e;f(o.v);if(k<1)o.r=requestAnimationFrame(g);else{o.v=to;f(to)}};o.r=requestAnimationFrame(g)};
+const run=(o,to,f,ms=650)=>{const a=o.v||0,s=performance.now();cancelAnimationFrame(o.r);if(still_){o.v=to;return f(to)}const g=n=>{const k=Math.max(0,Math.min(1,(n-s)/ms)),e=1-(1-k)**4;o.v=a+(to-a)*e;f(o.v);if(k<1)o.r=requestAnimationFrame(g);else{o.v=to;f(to)}};o.r=requestAnimationFrame(g)};
 const N1={},N2={};
 $('#pan').innerHTML=HERO.map(id=>{const p=by[id];return `<button class="pn" data-p="${id}" style="--pc:${p.c}" aria-label="${p.n} ${usd(max(p))}"><span><img class="bg" src="spr/city_${id}.webp" alt=""><img class="lg" src="spr/l_${id}.webp" alt=""></span><em><b>${max(p)>=1e3?'$'+max(p)/1e3+'K':''}</b><small></small></em></button>`}).join('');
 function head(p,a){const h=esc(T('h',{n:'\u0001',a:'\u0002'}));$('#h1').innerHTML=h.replace('\u0001',`<b>${p.n}</b>`).replace('\u0002',`<b>${a}</b>`)}

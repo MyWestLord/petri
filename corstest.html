@@ -1,5 +1,0 @@
-<!doctype html><meta charset=utf-8><pre id=o>wait</pre><script>
-(async()=>{const o={};for(const u of ['https://media.kitsu.app/anime/12/cover_image/large-3e72f400a87b5241780c5082f0582611.jpeg','https://media.kitsu.app/anime/poster_images/1555/large.jpg','https://media.kitsu.app/anime/poster_images/1555/medium.jpg']){
- try{const r=await fetch(u);o[u]=r.status+' '+r.type+' '+r.headers.get('content-type')}catch(e){o[u]='FAIL '+e}}
- o.enc=typeof VideoEncoder;try{o.h=(await VideoEncoder.isConfigSupported({codec:'avc1.640033',width:1920,height:1080,bitrate:16e6,framerate:60})).supported}catch(e){o.h=''+e}
- document.getElementById('o').textContent=JSON.stringify(o,null,1)})()</script>

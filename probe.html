@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><pre id="o" style="white-space:pre-wrap;font:10px monospace">wait</pre><script src="data.js"></script><script>
+(async()=>{const r=await Promise.all(ITEMS.filter(x=>x.v).map(async x=>{let t='?';try{const j=await (await fetch('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+x.v)).json();t=j.error?'ERR '+j.error:j.title+' / '+j.author_name}catch(e){t='FAIL '+e}
+ const w=await new Promise(r=>{const i=new Image;i.onload=()=>r(i.naturalWidth);i.onerror=()=>r(0);i.src='https://i.ytimg.com/vi/'+x.v+'/mqdefault.jpg'});return x.t+' = '+t+' ['+w+']'}));document.getElementById('o').textContent=r.join('\n');document.title='done'})()</script>

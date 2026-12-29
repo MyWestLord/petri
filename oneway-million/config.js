@@ -4,6 +4,6 @@
 // When it is empty, a link to any post by the account does.
 window.SITE = {
   x: "mywestlord",
-  postUrl: "",
+  postUrl: "https://x.com/mywestlord/status/2138050657416519708",
   gate: true
 };

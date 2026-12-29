@@ -24,7 +24,7 @@ $('#grid').onclick=e=>{const b=e.target.closest('.cv');if(!b)return;const i=+b.d
 const rank=m=>{const d=m/1440;return T('k'+(d<1?0:d<4?1:d<12?2:d<40?3:4))},EQ=[840,480,300,683];
 function result(){const m=sum(),e=$('#rc');if(!m){e.innerHTML=`<p class="em">${esc(T('empty'))}</p>`;return}
  e.innerHTML=`<p class="q">${esc(T('bar'))}</p><span class="n">${esc(full(m))}</span><span class="k">${esc(rank(m))}</span><p class="q">${esc(T('r'))}</p><ul>${EQ.map((q,i)=>`<li><b>${Math.max(1,Math.round(m/q)).toLocaleString('en-US')}</b>${esc(T('e'+(i+1),{n:''}).trim())}</li>`).join('')}</ul><div class="bt"><button class="btn red" id="dl">${esc(T('card'))}</button><button class="btn wh" id="tw">${esc(T('post'))}</button></div>`;
- $('#dl').onclick=()=>gated(save);$('#tw').onclick=()=>gated(()=>open('https://x.com/intent/post?text='+encodeURIComponent(T('tw',{a:full(m),k:rank(m)})+'\n'+(/^http/.test(location.protocol)?location.origin:''))+(ME?'&via='+ME:''),'_blank','noopener'))}
+ $('#dl').onclick=()=>gated(save);$('#tw').onclick=()=>gated(()=>open('https://x.com/intent/post?text='+encodeURIComponent(T('tw',{a:full(m),k:rank(m)})+'\n'+(/^http/.test(location.protocol)?location.href.split('#')[0].replace('index.html',''):''))+(ME?'&via='+ME:''),'_blank','noopener'))}
 $('#see').onclick=()=>gated(()=>$('#res').scrollIntoView());
 // ---- the card ----
 const pic=u=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=u});

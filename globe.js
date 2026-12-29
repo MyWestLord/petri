@@ -1,11 +1,11 @@
 // the globe and the dial under it share one position: lon, lat
-const G={lon:-20,lat:18,z:1,cnt:{},sel:null,near:null,auto:true};
+const G={lon:-46,lat:4,z:1,cnt:{},sel:null,near:null,auto:true};
 {const {geoOrthographic,geoPath,geoGraticule10,geoContains,F,LAND,B}=GEO,cv=$('#globe'),c=cv.getContext('2d'),dl=$('#dial'),d=dl.getContext('2d');const byN={};for(const k in CO)byN[CO[k][4]]=k;F.forEach(f=>f.cc=byN[f.id]);const FE={};F.forEach(f=>{if(f.cc)FE[f.cc]=f});
 let S=0,DP=1,DW=0,DH=0,raf=0,vx=0,vy=0,drag=null,fly=null,pr=geoOrthographic().clipAngle(90),pa=geoPath(pr,c),gr=geoGraticule10(),last=0,pulse=0;
 const norm=l=>((l+540)%360+360)%360-180;G.kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
 function size(){DP=Math.min(2,devicePixelRatio||1);S=cv.clientWidth;cv.width=cv.height=S*DP;DW=dl.clientWidth;DH=dl.clientHeight;dl.width=DW*DP;dl.height=DH*DP;G.kick()}
 const PX=()=>DW<700?15:19;
-function draw(){const R=S/2-6;c.setTransform(DP,0,0,DP,0,0);c.clearRect(0,0,S,S);pr.scale(R).translate([S/2,S/2]).rotate([-G.lon,-G.lat]);
+function draw(){if(S<60||DW<60)return;const R=S/2-6;c.setTransform(DP,0,0,DP,0,0);c.clearRect(0,0,S,S);pr.scale(R).translate([S/2,S/2]).rotate([-G.lon,-G.lat]);
  const o=c.createRadialGradient(S*.36,S*.3,S*.05,S/2,S/2,R);o.addColorStop(0,'#8E2452');o.addColorStop(1,'#4A0E2A');c.beginPath();c.arc(S/2,S/2,R,0,7);c.fillStyle=o;c.fill();
  c.beginPath();pa(gr);c.strokeStyle='#ffffff17';c.lineWidth=1;c.stroke();c.beginPath();pa(LAND);c.fillStyle='#FFE9CB';c.fill();
  for(const [k,col] of [[G.near,'#FFC24A'],[G.sel,'#FFD21F']])if(k&&FE[k]){c.beginPath();pa(FE[k]);c.fillStyle=col;c.fill()}

@@ -2,7 +2,6 @@
 const ROOMS=[
 ['r1','1996–2005','#FFD84D',[
  [1996,'Dancing Baby','-5x5OXfe9KY','The first viral dancer. Rendered in 3D, emailed by everyone, explained by no one.'],
- [2001,'All Your Base Are Belong to Us','8fvTxv46ano','A 1989 game translated so badly that it became literature.'],
  [2002,'Peanut Butter Jelly Time','s8MDNFaGfT4','A pixel banana dances. The visitor is asked to feel something.'],
  [2003,'Badger Badger Badger','EIyixC9NsLI','A loop with badgers, a mushroom and a snake. It never ends. Neither does art.'],
  [2004,'Salad Fingers','M3iOROuTuMA','He likes rusty spoons. The school library banned the website the same week.'],
@@ -19,7 +18,6 @@ const ROOMS=[
  [2006,'Sneezing Baby Panda','93hq0YU3Gqk','Sixteen seconds of pure suspense. The mother never recovered.'],
  [2007,'Potter Puppet Pals','Tx1XIm6q4r4','A ticking noise and five names. You will sing it on the bus.'],
  [2006,'Shoes','wCF3ywukQYA','A birthday, a wig and a shopping trip. Betch.'],
- [2006,'OK Go on treadmills','dTAAsCNK7RA','Four men, eight treadmills, one take. Gym memberships did not improve.'],
  [2006,'Diet Coke and Mentos','hKoB0MHVBvM','Men in lab coats discover the fountain. Versailles is jealous.'],
  [2006,'Free Hugs Campaign','vr3x_RRJdd4','A stranger with a cardboard sign. The security guard also needed one.'],
  [2007,'Thriller, prison edition','hMnk7lh9M3o','A prison yard in the Philippines learns the whole dance. Broadway takes notes.'],
@@ -59,7 +57,6 @@ const ROOMS=[
  [2015,'Pizza Rat','UPXUG8q4jKU','A rat carries dinner down the subway stairs. The most honest film about New York.'],
  [2016,'PPAP','0E00Zuayv9Q','He has a pen. He has an apple. That is the whole plot.'],
  [2016,'Baby Shark','XqZsoesa55w','The most viewed video on YouTube. Parents may use the emergency exit.'],
- [2016,'All Star','L_jWHffIx5E','A 1999 song that woke up as a meme. Somebody once told you about it.'],
  [2016,'Sandstorm','y6120QOlsfU','The answer to every "what song is this". It is always Darude.'],
  [2017,'Deja Vu','dv13gl0a-FA','A car goes sideways. The song starts. You have just been in this place before.'],
  [2017,'Shooting Stars','feA64wXhbjo','Someone falls. The music starts. They are now drifting through space.'],
@@ -75,7 +72,6 @@ const ROOMS=[
  [2023,'Skibidi Toilet','tzD9OxAHtzU','Heads in toilets at war with cameras. The Iliad for people born after 2010.'],
  [2020,'Among Us Drip','grd-K33tOSM','A game from 2018 that everybody found in 2020. The bean looks suspicious.'],
  [2021,'I am not a cat','lGOofzZOyl8','A lawyer joins a court call as a kitten. He was prepared to go forward with it.'],
- [2021,'Wellerman','qP-7GNoDJ5c','A whaling song tops the charts. Nobody involved had seen a whale.'],
  [2018,'Hide the Pain Harold','FScfGU7rQaM','The man from the stock photo explains his smile in person. It was real pain after all.'],
  [2019,'Gas Gas Gas','atuFSv2bLa8','For when you are late and the car is a shopping trolley.']]]];
 const ITEMS=ROOMS.flatMap((r,ri)=>r[3].map(e=>({y:e[0],t:e[1],v:e[2],d:e[3],r:ri})));ITEMS.forEach((x,i)=>x.i=i);

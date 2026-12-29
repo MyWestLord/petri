@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>check</title><body style="margin:4px;font:12px sans-serif"><pre id=o></pre><script src="data.js"></script><script>
+let n=0,bad=[];for(const x of A)for(const k of 'pb'){const i=new Image;i.onload=()=>{n++;up()};i.onerror=()=>{bad.push(x.id+k+' '+x.t);n++;up()};i.referrerPolicy='no-referrer';i.src=x[k]}
+function up(){o.textContent=n+'/'+A.length*2+' BAD: '+bad.join(', ')}
+for(const id of [720,42765,199,11,41370,7158,46231,43806,46474,6448,12,7442]){const x=A.find(a=>a.id==id);document.body.insertAdjacentHTML('beforeend',`<div style="display:inline-block;margin:3px">${x.t}<br><img referrerpolicy="no-referrer" src="${x.b}" style="width:450px;height:128px;object-fit:cover"></div>`)}</script>

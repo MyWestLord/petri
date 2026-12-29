@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><pre id="o" style="white-space:pre-wrap;font:9px monospace">wait</pre><script src="i18n.js"></script><script src="api.js"></script><script>
+(async()=>{const o={};try{o.c=(await api('countrycodes')).filter(x=>x.name.length==2).map(x=>x.name+x.stationcount).join(' ')}catch(e){o.c=String(e)}
+for(const c of ['BR','JP','NG','FR','US','IN'])try{o[c]=(await find({countrycode:c},14)).slice(0,6).map(x=>x.n+'|'+x.t.join(',')).join(';')}catch(e){o[c]=String(e)}
+for(const t of ['jazz','lofi'])try{o[t]=(await find({tag:t},40)).slice(0,14).map(x=>x.n+'|'+x.c+'|'+x.t.join(',')).join(';')}catch(e){o[t]=String(e)}
+const au=await Promise.all((await find({countrycode:'FR'},10)).slice(0,4).map(x=>new Promise(r=>{const a=new Audio(x.u);a.oncanplay=()=>r(x.n+':ok');a.onerror=()=>r(x.n+':err'+(a.error&&a.error.code));setTimeout(()=>r(x.n+':slow'),9000)})));o.audio=au.join(';');
+document.getElementById('o').textContent=JSON.stringify(o,null,1);document.title='done'})()</script>

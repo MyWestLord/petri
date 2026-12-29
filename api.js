@@ -1,0 +1,6 @@
+// Radio Browser, a free community list of stations. Several mirrors, first one that answers wins.
+const HOSTS=['de1','de2','fi1','nl1','at1','all'].map(h=>`https://${h}.api.radio-browser.info`);let host=0;
+async function api(p,q={}){const u=new URLSearchParams(q);for(let i=0;i<HOSTS.length;i++){const h=HOSTS[(host+i)%HOSTS.length],a=new AbortController,t=setTimeout(()=>a.abort(),8000);try{const r=await fetch(`${h}/json/${p}${String(u)?'?'+u:''}`,{signal:a.signal});if(!r.ok)throw 0;const j=await r.json();host=(host+i)%HOSTS.length;return j}catch{}finally{clearTimeout(t)}}throw new Error('offline')}
+const HLS=!!document.createElement('audio').canPlayType('application/vnd.apple.mpegurl');
+const clean=l=>{const s=new Set;return l.filter(x=>{const u=x.url_resolved||x.url,k=(x.name||'').trim().toLowerCase().slice(0,26);if(!/^https:/.test(u)||(x.hls&&!HLS)||!k||s.has(k)||s.has(u))return false;s.add(k).add(u);return true}).map(x=>({id:x.stationuuid,n:x.name.replace(/\s+/g,' ').replace(/^[\s_\-.*•|]+/,'').trim().slice(0,70),u:x.url_resolved||x.url,c:x.countrycode,s:x.state||'',t:(x.tags||'').split(',').map(t=>t.trim()).filter(t=>t&&t.length<18).slice(0,2),l:(x.language||'').split(',')[0],h:x.homepage}))};
+const find=async(q,limit=60)=>clean(await api('stations/search',{hidebroken:'true',is_https:'true',order:'clickcount',reverse:'true',limit,...q}));

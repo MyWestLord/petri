@@ -17,5 +17,6 @@ const A=[
 [6028,'Fate/Zero',25,26,82,'edd1c8af6e5c64750fcbc9f58389ed0c'],[4604,'Angel Beats!',13,24,81],[5853,'Madoka Magica',12,24,82],[13503,'Classroom of the Elite',38,24,78],[181,'Samurai Champloo',26,24,82],[3,'Trigun',26,24,82,'9b8787b733e308c11f6922a4a24ca59a','1148d507a8e6d558df766a6889231acd'],
 [220,'Great Teacher Onizuka',43,25,82],[755,'Ouran High School Host Club',26,24,82],[12243,"Miss Kobayashi's Dragon Maid",25,24,82],[12127,'The Disastrous Life of Saiki K.',50,24,82,'f19597aa672e14140fba240b90a19452'],[9969,'Death Parade',12,23,82],[6550,'High School DxD',49,24,75,'42a63e6dbb7fc9ee24a3e128cb9ec03a']
 ].map((a,i)=>({i,id:a[0],t:a[1],e:a[2],m:a[2]*a[3],s:a[4],p:K+(a[5]?`${a[0]}/poster_image/medium-${a[5]}.jpeg`:`poster_images/${a[0]}/medium.jpg`),b:K+(a[6]?`${a[0]}/cover_image/large-${a[6]}.jpeg`:`cover_images/${a[0]}/large.jpg`)}));
-const HERO=[0,2,5,1,4,3];
+for(const x of A)if(x.id===720||x.id===10879)x.b=K+'cover_images/199/large.jpg';
+const HERO=[0,2,5,1,4,6],POS={0:'78%',5:'14%',6:'76%',2:'52%'};
 const WHERE=[['Crunchyroll','crunchyroll','https://www.crunchyroll.com/search?q='],['Netflix','netflix','https://www.netflix.com/search?q='],['Hulu','hulu','https://www.hulu.com/search?q='],['Prime Video','prime','https://www.amazon.com/s?i=instant-video&k='],['YouTube','youtube','https://www.youtube.com/results?search_query=']];

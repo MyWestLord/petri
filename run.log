@@ -1,0 +1,16 @@
+pay total 12292
+wait 1 {'page': 319, 'seniority': 'Entry-level', 'sort': 'salaryDesc'}
+wait 1 {'page': 466, 'seniority': 'Entry-level', 'sort': 'salaryDesc'}
+pay pages 607 have 12120 t 749
+no experience required total 24
+no experience required pages 3 have 12120 t 752
+no experience needed total 11
+no experience needed pages 2 have 12120 t 754
+paid training total 19
+paid training pages 2 have 12130 t 757
+we will train you pages 1 have 12130 t 758
+training provided total 21
+training provided pages 3 have 12134 t 761
+new total 12292
+new pages 18 have 12136 t 780
+{"calls": 638, "slow": 2, "jobs": 12136, "pay": 4545, "no": 1079, "tr": 1348, "both": 367}

@@ -1,16 +1,221 @@
-pay total 12292
-wait 1 {'page': 319, 'seniority': 'Entry-level', 'sort': 'salaryDesc'}
-wait 1 {'page': 466, 'seniority': 'Entry-level', 'sort': 'salaryDesc'}
-pay pages 607 have 12120 t 749
+pay total 12088
+wait 1 {'page': 87, 'seniority': 'Entry-level', 'sort': 'salaryDesc'}
+pay pages 599 have 11945 t 754
 no experience required total 24
-no experience required pages 3 have 12120 t 752
+no experience required pages 3 have 11945 t 758
 no experience needed total 11
-no experience needed pages 2 have 12120 t 754
-paid training total 19
-paid training pages 2 have 12130 t 757
-we will train you pages 1 have 12130 t 758
+no experience needed pages 2 have 11945 t 760
+no experience necessary pages 1 have 11945 t 762
+paid training total 18
+paid training pages 2 have 11955 t 764
+we will train you pages 1 have 11955 t 765
 training provided total 21
-training provided pages 3 have 12134 t 761
-new total 12292
-new pages 18 have 12136 t 780
-{"calls": 638, "slow": 2, "jobs": 12136, "pay": 4545, "no": 1079, "tr": 1348, "both": 367}
+training provided pages 3 have 11959 t 769
+intern total 1739
+intern pages 88 have 12012 t 872
+big:netflix total 90
+big:netflix pages 3 have 12072 t 876
+big:openai pages 1 have 12072 t 877
+big:anthropic total 1
+big:anthropic pages 2 have 12073 t 879
+big:google pages 1 have 12073 t 880
+big:apple pages 1 have 12073 t 881
+big:microsoft total 1
+big:microsoft pages 2 have 12074 t 883
+big:amazon pages 1 have 12074 t 885
+big:meta pages 1 have 12074 t 886
+big:tiktok pages 1 have 12074 t 887
+big:spotify total 4
+big:spotify pages 2 have 12078 t 889
+big:airbnb total 18
+big:airbnb pages 2 have 12096 t 892
+big:stripe total 97
+big:stripe pages 3 have 12156 t 895
+http 400 {'page': 1, 'company': 'disney', 'sort': 'salaryDesc'}
+big:disney pages 1 have 12156 t 896
+big:the-walt-disney-company pages 1 have 12156 t 897
+big:nike pages 1 have 12156 t 898
+big:adidas pages 1 have 12156 t 899
+http 400 {'page': 1, 'company': 'tesla', 'sort': 'salaryDesc'}
+big:tesla pages 1 have 12156 t 899
+big:spacex total 10
+big:spacex pages 2 have 12166 t 902
+big:uber total 4
+big:uber pages 2 have 12170 t 904
+big:reddit total 92
+big:reddit pages 3 have 12230 t 907
+big:discord total 3
+big:discord pages 2 have 12233 t 910
+big:figma total 9
+big:figma pages 2 have 12242 t 912
+big:notion pages 1 have 12242 t 913
+big:canva total 5
+big:canva pages 2 have 12247 t 916
+big:shopify total 2
+big:shopify pages 2 have 12249 t 918
+big:coinbase total 96
+big:coinbase pages 3 have 12309 t 922
+big:roblox pages 1 have 12309 t 923
+big:epic-games pages 1 have 12309 t 924
+http 400 {'page': 1, 'company': 'riot-games', 'sort': 'salaryDesc'}
+big:riot-games pages 1 have 12309 t 924
+big:github pages 1 have 12309 t 925
+http 400 {'page': 1, 'company': 'zoom', 'sort': 'salaryDesc'}
+big:zoom pages 1 have 12309 t 925
+big:salesforce total 74
+big:salesforce pages 3 have 12369 t 929
+big:adobe total 10
+big:adobe pages 2 have 12379 t 932
+big:sony pages 1 have 12379 t 933
+http 400 {'page': 1, 'company': 'samsung', 'sort': 'salaryDesc'}
+big:samsung pages 1 have 12379 t 933
+big:visa total 10
+big:visa pages 2 have 12389 t 935
+big:mastercard total 3
+big:mastercard pages 2 have 12392 t 937
+wait 6 {'page': 1, 'company': 'american-express', 'sort': 'salaryDesc'}
+http 400 {'page': 1, 'company': 'american-express', 'sort': 'salaryDesc'}
+big:american-express pages 1 have 12392 t 944
+http 400 {'page': 1, 'company': 'jpmorgan-chase', 'sort': 'salaryDesc'}
+big:jpmorgan-chase pages 1 have 12392 t 944
+http 400 {'page': 1, 'company': 'lego', 'sort': 'salaryDesc'}
+big:lego pages 1 have 12392 t 944
+http 400 {'page': 1, 'company': 'loreal', 'sort': 'salaryDesc'}
+big:loreal pages 1 have 12392 t 944
+http 400 {'page': 1, 'company': 'nestle', 'sort': 'salaryDesc'}
+big:nestle pages 1 have 12392 t 944
+http 400 {'page': 1, 'company': 'the-coca-cola-company', 'sort': 'salaryDesc'}
+big:the-coca-cola-company pages 1 have 12392 t 944
+http 400 {'page': 1, 'company': 'coca-cola', 'sort': 'salaryDesc'}
+big:coca-cola pages 1 have 12392 t 944
+big:pepsico pages 1 have 12392 t 946
+big:unilever total 8
+big:unilever pages 2 have 12401 t 948
+big:marriott-international total 5
+big:marriott-international pages 2 have 12405 t 950
+big:nba total 2
+big:nba pages 2 have 12407 t 953
+http 400 {'page': 1, 'company': 'ufc', 'sort': 'salaryDesc'}
+big:ufc pages 1 have 12407 t 953
+big:espn pages 1 have 12407 t 954
+big:warner-bros-discovery pages 1 have 12407 t 955
+big:paramount total 1
+big:paramount pages 2 have 12408 t 957
+big:nbcuniversal total 10
+big:nbcuniversal pages 2 have 12418 t 959
+big:snap pages 1 have 12418 t 961
+big:duolingo total 4
+big:duolingo pages 2 have 12422 t 963
+big:doordash total 40
+big:doordash pages 3 have 12462 t 967
+big:instacart total 47
+big:instacart pages 3 have 12506 t 970
+big:lyft total 1
+big:lyft pages 2 have 12507 t 973
+big:crowdstrike total 240
+big:crowdstrike pages 3 have 12567 t 976
+big:cloudflare total 27
+big:cloudflare pages 3 have 12594 t 980
+http 400 {'page': 1, 'company': 'palantir', 'sort': 'salaryDesc'}
+big:palantir pages 1 have 12594 t 980
+big:databricks total 41
+big:databricks pages 3 have 12635 t 984
+http 400 {'page': 1, 'company': 'scale-ai', 'sort': 'salaryDesc'}
+big:scale-ai pages 1 have 12635 t 984
+big:elevenlabs pages 1 have 12635 t 985
+http 400 {'page': 1, 'company': 'perplexity', 'sort': 'salaryDesc'}
+big:perplexity pages 1 have 12635 t 985
+big:mercor total 448
+big:mercor pages 3 have 12694 t 989
+big:nvidia total 376
+wait 12 {'page': 3, 'company': 'nvidia', 'sort': 'salaryDesc'}
+big:nvidia pages 3 have 12754 t 1005
+http 400 {'page': 1, 'company': 'intel', 'sort': 'salaryDesc'}
+big:intel pages 1 have 12754 t 1005
+big:cisco total 11
+big:cisco pages 2 have 12763 t 1007
+big:paypal total 4
+big:paypal pages 2 have 12766 t 1009
+big:dropbox total 83
+big:dropbox pages 3 have 12826 t 1013
+big:pinterest pages 1 have 12826 t 1014
+big:hilton total 16
+big:hilton pages 2 have 12841 t 1017
+big:ford total 34
+big:ford pages 3 have 12874 t 1020
+big:red-bull total 1
+big:red-bull pages 2 have 12874 t 1022
+big:binance total 47
+big:binance pages 3 have 12907 t 1026
+big:kraken pages 1 have 12907 t 1027
+big:block total 3
+big:block pages 2 have 12910 t 1029
+big:square pages 1 have 12910 t 1031
+big:robinhood total 1
+big:robinhood pages 2 have 12911 t 1033
+big:revolut pages 1 have 12911 t 1034
+big:wise total 2
+big:wise pages 2 have 12913 t 1036
+http 400 {'page': 1, 'company': 'booking-com', 'sort': 'salaryDesc'}
+big:booking-com pages 1 have 12913 t 1036
+http 400 {'page': 1, 'company': 'expedia', 'sort': 'salaryDesc'}
+big:expedia pages 1 have 12913 t 1036
+big:tripadvisor pages 1 have 12913 t 1037
+big:twitch pages 1 have 12913 t 1039
+http 400 {'page': 1, 'company': 'x', 'sort': 'salaryDesc'}
+big:x pages 1 have 12913 t 1039
+big:xai pages 1 have 12913 t 1040
+big:electronic-arts total 10
+big:electronic-arts pages 2 have 12921 t 1042
+http 400 {'page': 1, 'company': 'ea', 'sort': 'salaryDesc'}
+big:ea pages 1 have 12921 t 1042
+big:ubisoft total 1
+big:ubisoft pages 2 have 12922 t 1045
+http 400 {'page': 1, 'company': 'activision-blizzard', 'sort': 'salaryDesc'}
+big:activision-blizzard pages 1 have 12922 t 1045
+big:blizzard-entertainment total 2
+big:blizzard-entertainment pages 2 have 12924 t 1047
+big:sap total 19
+big:sap pages 2 have 12938 t 1050
+big:oracle pages 1 have 12938 t 1051
+http 400 {'page': 1, 'company': 'ibm', 'sort': 'salaryDesc'}
+big:ibm pages 1 have 12938 t 1051
+big:dell total 48
+big:dell pages 3 have 12986 t 1055
+wait 9 {'page': 1, 'company': 'hp', 'sort': 'salaryDesc'}
+big:hp total 14
+big:hp pages 2 have 12998 t 1066
+big:siemens pages 1 have 12998 t 1068
+http 400 {'page': 1, 'company': 'bmw', 'sort': 'salaryDesc'}
+big:bmw pages 1 have 12998 t 1068
+big:mercedes-benz pages 1 have 12998 t 1069
+http 400 {'page': 1, 'company': 'porsche', 'sort': 'salaryDesc'}
+big:porsche pages 1 have 12998 t 1069
+http 400 {'page': 1, 'company': 'ferrari', 'sort': 'salaryDesc'}
+big:ferrari pages 1 have 12998 t 1069
+big:ikea total 2
+big:ikea pages 2 have 13000 t 1072
+http 400 {'page': 1, 'company': 'zara', 'sort': 'salaryDesc'}
+big:zara pages 1 have 13000 t 1072
+big:hm pages 1 have 13000 t 1073
+big:starbucks total 1
+big:starbucks pages 2 have 13001 t 1075
+http 400 {'page': 1, 'company': 'mcdonalds', 'sort': 'salaryDesc'}
+big:mcdonalds pages 1 have 13001 t 1075
+top total 124843
+wait 3 {'page': 37, 'sort': 'salaryDesc'}
+wait 24217 {'page': 148, 'sort': 'salaryDesc'}
+wait 24097 {'page': 148, 'sort': 'salaryDesc'}
+wait 23977 {'page': 148, 'sort': 'salaryDesc'}
+wait 23857 {'page': 148, 'sort': 'salaryDesc'}
+wait 23737 {'page': 148, 'sort': 'salaryDesc'}
+wait 23616 {'page': 148, 'sort': 'salaryDesc'}
+top pages 148 have 15620 t 1987
+wait 23496 {'page': 1, 'seniority': 'Entry-level', 'sort': 'recent'}
+wait 23376 {'page': 1, 'seniority': 'Entry-level', 'sort': 'recent'}
+wait 23256 {'page': 1, 'seniority': 'Entry-level', 'sort': 'recent'}
+wait 23136 {'page': 1, 'seniority': 'Entry-level', 'sort': 'recent'}
+wait 23016 {'page': 1, 'seniority': 'Entry-level', 'sort': 'recent'}
+wait 22896 {'page': 1, 'seniority': 'Entry-level', 'sort': 'recent'}
+new pages 1 have 15620 t 2708
+{"calls": 1037, "slow": 17, "jobs": 15618, "pay": 7782, "no": 1099, "tr": 1355, "both": 366}

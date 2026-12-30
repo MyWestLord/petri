@@ -8,10 +8,10 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u fetch.py 1800 | tee run.log
+      - run: python3 -u fetch.py 3000 | tee run.log
       - run: |
           git config user.name jobs-bot
           git config user.email jobs-bot@users.noreply.github.com

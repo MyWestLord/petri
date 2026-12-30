@@ -1,0 +1,19 @@
+name: jobs
+on:
+  push:
+    branches: [jobs]
+    paths: [fetch.py, .github/workflows/jobs.yml]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u fetch.py 1800 | tee run.log
+      - run: |
+          git config user.name jobs-bot
+          git config user.email jobs-bot@users.noreply.github.com
+          git add raw.json stats.json run.log
+          git commit -m "jobs" && git push
